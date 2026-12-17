@@ -1,0 +1,5 @@
+Number:Power Power_Total "Total Power [%.1f W]" <energy>
+Number:Temperature Indoor_Temp "Indoor Temp [%.1f °C]" <temperature>
+Number Occupancy "Occupancy [%d]" <occupancy>
+Switch Edge_Mode "Edge Autonomous Mode" <network>
+String Cloud_Command "Cloud Command"

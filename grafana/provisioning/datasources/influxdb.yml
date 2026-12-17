@@ -1,0 +1,13 @@
+apiVersion: 1
+datasources:
+  - name: InfluxDB
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    jsonData:
+      version: Flux
+      organization: smartbuilding
+      defaultBucket: energy
+    secureJsonData:
+      token: my-super-secret-token-123
+    isDefault: true

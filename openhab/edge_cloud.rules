@@ -1,0 +1,22 @@
+rule "Send Edge Data to Cloud"
+when
+    Item Power_Total changed
+then
+    val actions = getActions("mqtt", "mqtt:broker:cloudBroker")
+    val data = '{"sensor_id":"power_total","value":' + Power_Total.state + ',"timestamp":"' + now.toString + '"}'
+    if (actions !== null) {
+        actions.publishMQTT("cloud/telemetry", data)
+    }
+end
+
+rule "Cloud Offline Monitor"
+when
+    Time cron "0 * * * * ?"
+then
+    if (Cloud_Command.state == NULL || Cloud_Command.state == "offline") {
+        Edge_Mode.postUpdate(ON)
+        logWarn("EdgeCloud", "Cloud offline - autonomous mode enabled")
+    } else {
+        Edge_Mode.postUpdate(OFF)
+    }
+end

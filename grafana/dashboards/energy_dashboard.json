@@ -1,0 +1,95 @@
+{
+  "uid": "smart-building-energy",
+  "title": "Smart Building Energy Management",
+  "tags": [ "iot", "energy", "edge-cloud" ],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Total Power (W) — Edge InfluxDB",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "InfluxDB"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"energy\") |> range(start: -15m) |> filter(fn: (r) => r[\"_measurement\"] == \"edge_telemetry\" and r[\"sensor_id\"] == \"power_total\" and r[\"_field\"] == \"value\") |> aggregateWindow(every: 5s, fn: mean, createEmpty: false)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Indoor Temperature (°C)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "InfluxDB"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"energy\") |> range(start: -15m) |> filter(fn: (r) => r[\"_measurement\"] == \"edge_telemetry\" and r[\"sensor_id\"] == \"indoor_temp\" and r[\"_field\"] == \"value\") |> aggregateWindow(every: 5s, fn: mean, createEmpty: false)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Occupancy",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "InfluxDB"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"energy\") |> range(start: -15m) |> filter(fn: (r) => r[\"_measurement\"] == \"edge_telemetry\" and r[\"sensor_id\"] == \"occupancy\" and r[\"_field\"] == \"value\") |> aggregateWindow(every: 5s, fn: mean, createEmpty: false)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Cloud Alerts (power spikes)",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "InfluxDB"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"energy\") |> range(start: -15m) |> filter(fn: (r) => r[\"_measurement\"] == \"cloud_alerts\") |> aggregateWindow(every: 5s, fn: max, createEmpty: false)"
+        }
+      ]
+    }
+  ]
+}

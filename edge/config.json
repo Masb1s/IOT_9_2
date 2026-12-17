@@ -1,0 +1,7 @@
+{
+  "power_threshold_w": 3200,
+  "temp_high_c": 25.5,
+  "light_off_lux": 350,
+  "spike_ratio": 1.35,
+  "buffer_key": "edge_offline_buffer"
+}
